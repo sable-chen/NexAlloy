@@ -67,7 +67,8 @@ internal fun buildSettingsSections(appPatchInfo: AppPatchInfo): List<SettingSect
 
 private fun Patch.toToggle(): PatchToggle = PatchToggle(
     key = name,
-    title = name,
-    description = description,
+    title = PatchTranslations.translateName(name),
+    description = PatchTranslations.translateDescription(description) ?: description,
     defaultValue = use,
 )
+
